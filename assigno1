@@ -1,14 +1,40 @@
-a = 10
-b = 5
+def calculator():
+    try:
+        a = float(input("Enter the first number: "))
+        b = float(input("Enter the second number: "))
+    except ValueError:
+        print("Invalid input. Please enter numeric values.")
+        return
 
-addition = a + b
-subtraction = a - b
-multiplication = a * b
-division = a / b
-modulus = a % b
+    print("Choose the operation you want to perform:")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
 
-print("Addition:", addition)
-print("Subtraction:", subtraction)
-print("Multiplication:", multiplication)
-print("Division:", division)
-print("Modulus:", modulus)
+    operation = input("Enter the number corresponding to the operation (1/2/3/4): ")
+
+    if operation == '1':
+        result = a + b
+        op_symbol = '+'
+    elif operation == '2':
+        result = a - b
+        op_symbol = '-'
+    elif operation == '3':
+        result = a * b
+        op_symbol = '*'
+    elif operation == '4':
+        if b == 0:
+            print("Error: Division by zero is not allowed.")
+            return
+        result = a / b
+        op_symbol = '/'
+    else:
+        print("Invalid operation selection.")
+        return
+
+    print(f"{a} {op_symbol} {b} = {result}")
+
+if __name__ == "__main__":
+    calculator()
+
